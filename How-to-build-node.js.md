@@ -1,3 +1,5 @@
+### node.js
+
 #### Get source
 ```bash
 $ git clone https://github.com/nodejs/node.git
@@ -16,3 +18,19 @@ CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ \
 # Start building
 $ make -j`nproc` install
 ```
+
+
+***
+### nginx
+- http://kevin-read.com/post/142297259471/cross-compile-nginx-for-armhf
+
+- Build pcre
+```bash
+$ 
+$ make -j`nproc`
+```
+
+- Build OpenSSl
+
+
+- 
