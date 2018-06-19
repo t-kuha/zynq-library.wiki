@@ -14,6 +14,9 @@
 
 ***
 #### Building for host
+
+- You first have to build for host
+
 ```bash
 $ ./configure --prefix=<host output directory> --enable-optimizations --enable-shared
 $ make -j`nproc`
