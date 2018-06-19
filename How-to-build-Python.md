@@ -18,7 +18,7 @@
 - You first have to build for host
 
 ```bash
-$ ./configure --prefix=<host output directory> --enable-optimizations --enable-shared
+$ ./configure --prefix=<host output directory> --enable-optimizations
 $ make -j`nproc`
 $ make install
 ```
@@ -29,20 +29,24 @@ $ make install
 - We have to work in totally different source root...
 
 ```bash
-$ LD_LIBRARY_PATH=<host output directory>/lib PATH=<host output directory>/bin:${PATH} \
+$ PATH=<host output directory>/bin:${PATH} \
 > ./configure \
 > --build=arm --host=arm-linux-gnueabihf \
 > --prefix=<output directory> \
 > --enable-shared --enable-optimizations --disable-ipv6 \
 > ac_cv_file__dev_ptmx=yes ac_cv_file__dev_ptc=no 
 
-$ LD_LIBRARY_PATH=<host output directory>/lib PATH=<host output directory>/bin:${PATH} make -j`nproc`
-$ LD_LIBRARY_PATH=<host output directory>/lib PATH=<host output directory>/bin:${PATH} make install
+# Compile & install
+$ PATH=<host output directory>/bin:${PATH} make -j`nproc`
+$ PATH=<host output directory>/bin:${PATH} make install
 ```
 
 ***
 
 #### Cython
+
+- _TODO_
+
 ```bash
 $ PATH=<cross output directory>/bin:${PATH} \
 > CC=arm-linux-gnueabihf-gcc \
