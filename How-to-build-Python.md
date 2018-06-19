@@ -4,6 +4,7 @@
 |:------:|:---------:|
 | 3.6.2  | 2017.2    |
 | 3.6.4  | 2017.4    |
+| 3.6.5  | 2018.2    |
 
 
 ***
@@ -13,7 +14,7 @@
 
 ***
 #### Building for host
-```console
+```bash
 $ ./configure --prefix=<host output directory> --enable-optimizations --enable-shared
 $ make -j`nproc`
 $ make install
@@ -24,7 +25,7 @@ $ make install
 #### Building for target
 - We have to work in totally different source root...
 
-```console
+```bash
 $ LD_LIBRARY_PATH=<host output directory>/lib PATH=<host output directory>/bin:${PATH} \
 > ./configure \
 > --build=arm --host=arm-linux-gnueabihf \
@@ -39,7 +40,7 @@ $ LD_LIBRARY_PATH=<host output directory>/lib PATH=<host output directory>/bin:$
 ***
 
 #### Cython
-```shell
+```bash
 $ PATH=<cross output directory>/bin:${PATH} \
 > CC=arm-linux-gnueabihf-gcc \
 > LINKCC=arm-linux-gnueabihf-gcc \
