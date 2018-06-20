@@ -10,7 +10,7 @@ CPU only of course...
 - lmdb:            https://github.com/LMDB/lmdb/archive/LMDB_0.9.21.tar.gz
 - snappy:          https://github.com/google/snappy/archive/1.1.7.tar.gz
 - leveldb:         https://github.com/google/leveldb/archive/v1.20.tar.gz
-- hdf5:            https://support.hdfgroup.org/ftp/HDF5/current18/src/hdf5-1.8.19.tar.gz
+- hdf5:            https://support.hdfgroup.org/ftp/HDF5/current18/src/hdf5-1.8.20.tar.gz
 - OpenCV:          https://github.com/opencv/opencv/archive/3.4.1.tar.gz
 - Protobuf:        https://github.com/google/protobuf/archive/v3.5.1.tar.gz
 
