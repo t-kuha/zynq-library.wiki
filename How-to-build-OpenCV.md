@@ -2,7 +2,8 @@
 
 ```bash
 # Configure using CMake
-cmake .. -G"Unix Makefiles" \
+# Add -DOPENCV_EXTRA_MODULES_PATH=<Path to opencv_contrib source>/contrib__ to build opencv_contrib modules
+$ cmake .. -G"Unix Makefiles" \
 -DCMAKE_TOOLCHAIN_FILE=<Path to toolchain.make> \
 -DBUILD_PERF_TESTS=OFF \
 -DBUILD_TESTS=OFF \
@@ -11,7 +12,7 @@ cmake .. -G"Unix Makefiles" \
 -DWITH_CUBLAS=OFF \
 -DWITH_CUDA=OFF \
 -DWITH_CUFFT=OFF \
--DWITH_GSTREAMER=OFF
+-DWITH_GSTREAMER=OFF \
 -DWITH_GTK=OFF \
 -DWITH_MATLAB=OFF \
 -DWITH_NVCUVID=OFF \
@@ -20,7 +21,6 @@ cmake .. -G"Unix Makefiles" \
 -DWITH_OPENCLAMDFFT=OFF \
 -DZLIB_INCLUDE_DIR=<OpenCV source>/3rdparty/zlib
 
-# Add -DOPENCV_EXTRA_MODULES_PATH to build opencv_contrib modules
 
 ```
 
