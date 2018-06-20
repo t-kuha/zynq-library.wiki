@@ -2,17 +2,18 @@ CPU only of course...
 
 ### Get sources
 
-- Caffe:    https://github.com/BVLC/caffe/archive/1.0.tar.gz
-- OpenCV:   https://github.com/opencv/opencv/archive/3.3.0.tar.gz
-- Boost:    http://dl.bintray.com/boostorg/release/1.65.0/source/boost_1_65_0.tar.gz
-- Protobuf: https://github.com/google/protobuf/archive/v3.4.0.tar.gz
-- leveldb:  https://github.com/google/leveldb/archive/v1.20.tar.gz
-- lmdb:     https://github.com/LMDB/lmdb/archive/LMDB_0.9.21.tar.gz
-- hdf5:     https://support.hdfgroup.org/ftp/HDF5/current18/src/hdf5-1.8.19.tar.gz
-- snappy:   https://github.com/google/snappy/archive/1.1.7.tar.gz
-- BLAS      https://github.com/xianyi/OpenBLAS/archive/v0.2.20.tar.gz
-- glog:     https://github.com/google/glog/archive/v0.3.5.tar.gz
-- gflags:    https://github.com/gflags/gflags/archive/v2.2.1.tar.gz
+- Caffe:           https://github.com/BVLC/caffe/archive/1.0.tar.gz
+- Boost:           http://dl.bintray.com/boostorg/release/1.67.0/source/boost_1_67_0.tar.gz
+- BLAS (OpenBLAS): https://github.com/xianyi/OpenBLAS/archive/v0.3.0.tar.gz
+- glog:            https://github.com/google/glog/archive/v0.3.5.tar.gz
+- gflags:          https://github.com/gflags/gflags/archive/v2.2.1.tar.gz
+- lmdb:            https://github.com/LMDB/lmdb/archive/LMDB_0.9.21.tar.gz
+- snappy:          https://github.com/google/snappy/archive/1.1.7.tar.gz
+- leveldb:         https://github.com/google/leveldb/archive/v1.20.tar.gz
+- hdf5:            https://support.hdfgroup.org/ftp/HDF5/current18/src/hdf5-1.8.19.tar.gz
+- OpenCV:          https://github.com/opencv/opencv/archive/3.4.1.tar.gz
+- Protobuf:        https://github.com/google/protobuf/archive/v3.5.1.tar.gz
+
 
 
 * * *
@@ -29,58 +30,8 @@ CPU only of course...
   $ source <petalinux root>/settings.sh
   ```
  
-* * *
+***
 ### Build dependencies
-
-- OpenCV
-  - Build only required libs by Caffe... 
-
-  ```console
-  $ mkdir _caffe
-  $ cd _caffe
-  $ cmake \
-  > -D CMAKE_TOOLCHAIN_FILE=../../toolchain.make \
-  > -D CMAKE_INSTALL_PREFIX=<lib output dir> \
-  > -D CMAKE_CONFIGURATION_TYPES=Release \
-  > -D BUILD_PERF_TESTS:BOOL=OFF \
-  > -D BUILD_TESTS=OFF \
-  > -D BUILD_opencv_videoio=OFF \
-  > -D BUILD_opencv_apps=OFF \
-  > -D BUILD_opencv_calib3d=OFF \
-  > -D BUILD_opencv_dnn=OFF \
-  > -D BUILD_opencv_features2d=OFF \
-  > -D BUILD_opencv_flann=OFF \
-  > -D BUILD_opencv_ml=OFF \
-  > -D BUILD_opencv_nonfree=OFF \
-  > -D BUILD_opencv_objdetect=OFF \
-  > -D BUILD_opencv_photo=OFF \
-  > -D BUILD_opencv_shape=OFF \
-  > -D BUILD_opencv_stitching=OFF \
-  > -D BUILD_opencv_superres=OFF \
-  > -D BUILD_opencv_video=OFF \
-  > -D BUILD_opencv_videoio=OFF \
-  > -D BUILD_opencv_videostab=OFF \
-  > -D BUILD_opencv_world:BOOL=OFF \
-  > -D WITH_LAPACK=OFF \
-  > -D WITH_MATLAB=OFF \
-  > -D WITH_OPENCL=OFF \
-  > -D WITH_OPENCLAMDBLAS=OFF \
-  > -D WITH_OPENCLAMDFFT=OFF \
-  > -D WITH_CUDA=OFF \
-  > -D WITH_1394=OFF \
-  > -D WITH_GTK=OFF \
-  > -D WITH_V4L=OFF \
-  > -D WITH_CUFFT=OFF \
-  > -D BUILD_ZLIB=ON \
-  > -D BUILD_JPEG=ON \
-  > -D BUILD_TIFF=ON \
-  > -D BUILD_OPENEXR=ON \
-  > -D BUILD_PNG=ON \
-  > -D BUILD_WITH_DEBUG_INFO=OFF \
-  > ..
-  $ make -j`nproc`
-  $ make install
-  ```
 
 - Boost
   - Reference: https://stackoverflow.com/questions/29029867/cross-compile-boost-1-57-0-on-ubuntu-for-arm
@@ -88,11 +39,11 @@ CPU only of course...
   ```bash
   $ ./bootstrap.sh 
   
-  # Replace the line:
+  # Replace the line in project-config.jam:
   #     using gcc ; 
   # with
   #     using gcc : arm : arm-linux-gnueabihf-g++ ;
-  $ vi ./project-config.jam 
+  $ nano project-config.jam 
   
   $ ./bjam install toolset=gcc-arm \
   > --prefix=<lib output dir> \
@@ -103,7 +54,7 @@ CPU only of course...
   ```
 
 - OpenBLAS
-  ```console
+  ```bash
   $ make CC=arm-linux-gnueabihf-gcc HOSTCC=gcc CROSS=1 TARGET=ARMV7
   $ make -j`nproc` \
   > PREFIX=<lib output dir> \
@@ -114,37 +65,25 @@ CPU only of course...
   > install
   ```
 
-- snappy
-```bash
-$ mkdir _zynq
-$ cd _zynq
-$ cmake ..\
-> -G"Unix Makefiles" \
-> -DCMAKE_TOOLCHAIN_FILE=<path to toolchain.make> \
-> -DCMAKE_INSTALL_PREFIX=<lib output dir> \
-> -DBUILD_SHARED_LIBS=ON \
-$ make -j`nproc`
-$ make install
-```
-
-- protobuf
-  - First, build protoc for host...
-
-  ```console
-  $ mkdir _protoc_host
-  $ ./autogen
-  $ ./configure --prefix=<protobuf output for host>
+- gflags
+  ```bash
+  $ mkdir _zynq
+  $ cd _zynq
+  $ cmake .. \
+  > -G"Unix Makefiles" \
+  > -DCMAKE_TOOLCHAIN_FILE=<path to toolchain.make> \
+  > -DCMAKE_INSTALL_PREFIX=<output dir> \
+  > -DBUILD_SHARED_LIBS=ON \
+  > -DBUILD_STATIC_LIBS=ON \
   $ make -j`nproc`
   $ make install
   ```
-  
-  - Then, build for target (Zynq/ARMv7-A)...
 
-  ```console
-  $ ./configure \
-  > --prefix=<lib output dir> \
-  > --host=arm-linux-gnueabihf \
-  > --with-protoc=<protobuf output for host>/bin/protoc
+- glog
+  - We have to go the "./configure" way, since build by CMake does not provide shared library
+
+  ```bash
+  $ ./configure --prefix=<output dir> --host=arm-linux-gnueabihf
   $ make -j`nproc`
   $ make install
   ```
@@ -152,15 +91,16 @@ $ make install
 - LMDB
   - Modify Makefile
 
-  ```text
+  - Before:
+  ```Makefile
   CC      = gcc
   AR      = ar
      ...
   prefix  = /usr/local
   ```
  
-
-  ```text
+  - After:
+  ```Makefile
   CC      = arm-linux-gnueabihf-gcc
   AR      = arm-linux-gnueabihf-ar
      ...
@@ -169,42 +109,55 @@ $ make install
 
   - Build
 
-  ```console
+  ```bash
+  $ make -j`nproc` install
+  ```
+
+- snappy
+
+  ```bash
+  $ mkdir _zynq
+  $ cd _zynq
+  $ cmake ..\
+  > -G"Unix Makefiles" \
+  > -DCMAKE_TOOLCHAIN_FILE=<path to toolchain.make> \
+  > -DCMAKE_INSTALL_PREFIX=<lib output dir> \
+  > -DBUILD_SHARED_LIBS=ON \
+  > -DSNAPPY_BUILD_TESTS=OFF
   $ make -j`nproc`
   $ make install
   ```
 
 
 - leveldb
-```bash
-$ CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ make -j`nproc`
-$ cp -R ./include/leveldb <lib output dir>/include/
-$ cp -R ./out-shared/libleveldb* <lib output dir>/lib
-$ cp -R ./out-static/lib*.a <lib output dir>/lib
-```
+  ```bash
+  $ CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ make -j`nproc`
+  $ cp -R ./include/leveldb <lib output dir>/include/
+  $ cp -R ./out-shared/libleveldb* <lib output dir>/lib
+  $ cp -R ./out-static/lib*.a <lib output dir>/lib
+  ```
 
+- protobuf
+  - First, build protoc for host...
 
-- glog
-```bash
-$ ./configure --prefix=<output dir> --host=arm-linux-gnueabihf
-$ make -j`nproc`
-$ make install
-```
+  ```bash
+  $ mkdir _protoc_host
+  $ ./autogen
+  $ ./configure --prefix=<protobuf output for host>
+  $ make -j`nproc` install
+  ```
+  
+  - Then, build for target (Zynq/ARMv7-A)...
 
+  ```bash
+  $ ./configure \
+  > --prefix=<lib output dir> \
+  > --host=arm-linux-gnueabihf \
+  > --with-protoc=<protobuf output for host>/bin/protoc
+  $ make -j`nproc`
+  $ make install
+  ```
 
-- gflags
-```bash
-$ mkdir _zynq
-$ cd _zynq
-$ cmake .. \
-> -G"Unix Makefiles" \
-> -DCMAKE_TOOLCHAIN_FILE=<path to toolchain.make> \
-> -DCMAKE_INSTALL_PREFIX=<output dir> \
-> -DBUILD_SHARED_LIBS=ON \
-> -DBUILD_STATIC_LIBS=ON \
-$ make -j`nproc`
-$ make install
-```
 
 - hdf5
   - Copy _H5Tinit.c_ & _H5lib_settings.c_ into _src_ directory 
@@ -223,6 +176,9 @@ $ make install
   $ make -j`nproc`
   $ make install
   ```
+
+- OpenCV
+  - See [this](https://github.com/t-kuha/zynq-library/wiki/How-to-build-OpenCV) Wiki page...
 
 
 * * *
