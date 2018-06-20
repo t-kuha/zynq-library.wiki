@@ -21,7 +21,8 @@ $ cmake .. -G"Unix Makefiles" \
 -DWITH_OPENCLAMDFFT=OFF \
 -DZLIB_INCLUDE_DIR=<OpenCV source>/3rdparty/zlib
 
-
+# Compile & install
+$ make -j`nproc` install
 ```
 
 #### contents of toolchain.make
