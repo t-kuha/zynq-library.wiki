@@ -24,7 +24,9 @@ $ cd _caffe2
 # -DCAFFE2_CUSTOM_PROTOC_EXECUTABLE is the crucial part
 # You may want to enable ARM compute library (i.e. -DUSE_ACL=ON)
 $ cmake <Root of PyTorch source> \
--G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=<Path to toolchain.make> -DCMAKE_CROSSCOMPILING=1 \
+-G"Unix Makefiles" \
+-DCMAKE_TOOLCHAIN_FILE=<Path to toolchain.make> \
+-DCMAKE_CROSSCOMPILING=1 \
 -DCAFFE2_CUSTOM_PROTOC_EXECUTABLE=<Root of PyTorch source>/build_host_protoc/bin/protoc \
 -DCMAKE_INSTALL_PREFIX=`pwd`/_install \
 -DUSE_CUDA=OFF \
