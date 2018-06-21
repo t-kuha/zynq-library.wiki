@@ -171,8 +171,8 @@ CPU only of course...
   > hdf5_cv_system_scope_threads=yes \
   > hdf5_cv_ldouble_to_long_special=no \
   > hdf5_cv_long_to_ldouble_special=no \
-  > hdf5_cv_ldouble_to_llong_accurate=no \
-  > hdf5_cv_llong_to_ldouble_correct=no
+  > hdf5_cv_ldouble_to_llong_accurate=yes \
+  > hdf5_cv_llong_to_ldouble_correct=yes
   $ make -j`nproc`
   $ make install
   ```
