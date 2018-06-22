@@ -2,7 +2,6 @@ CPU only of course...
 
 ### Get sources
 
-- Caffe:           https://github.com/BVLC/caffe/archive/1.0.tar.gz
 - Boost:           http://dl.bintray.com/boostorg/release/1.67.0/source/boost_1_67_0.tar.gz
 - BLAS (OpenBLAS): https://github.com/xianyi/OpenBLAS/archive/v0.3.0.tar.gz
 - glog:            https://github.com/google/glog/archive/v0.3.5.tar.gz
