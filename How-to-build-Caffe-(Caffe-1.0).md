@@ -1,3 +1,7 @@
+#### Get source
+- Get Caffe 1.0 source from: https://github.com/BVLC/caffe/archive/1.0.tar.gz
+
+
 #### Edit Makefile.config
 
 - Before
