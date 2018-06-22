@@ -40,6 +40,6 @@ $ cmake <Root of PyTorch source> \
 -DUSE_MPI=OFF 
 
 # Set path to js_embed for host
-$ PATH=${PATH}:<Root of PyTorch source>/build_host_protoc/build make -j`nproc`
+$ PATH=${PATH}:<Root of PyTorch source>/build_host_protoc/bin make -j`nproc`
 $ make install
 ```
