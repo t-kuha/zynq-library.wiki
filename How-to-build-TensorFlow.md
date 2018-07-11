@@ -7,27 +7,32 @@
 ### 
 ```bash
 # Get source & extract it
-wget https://github.com/tensorflow/tensorflow/archive/v1.9.0.tar.gz
-tar xf tensorflow-1.9.0.tar.gz
-cd tensorflow-1.9.0
+$ wget https://github.com/tensorflow/tensorflow/archive/v1.9.0.tar.gz
+$ tar xf tensorflow-1.9.0.tar.gz
+$ cd tensorflow-1.9.0
 
 # Build protoc for host
-tensorflow/contrib/makefile/download_dependencies.sh
-tensorflow/contrib/makefile/compile_linux_protobuf.sh
+$ tensorflow/contrib/makefile/download_dependencies.sh
+$ tensorflow/contrib/makefile/compile_linux_protobuf.sh
 
 # Build protobuf for Zynq
 # Use protoc compiled above
-PATH=tensorflow/contrib/makefile/gen/protobuf-host/bin:${PATH} tensorflow/contrib/makefile/compile_zynq_protobuf.sh
+$ PATH=tensorflow/contrib/makefile/gen/protobuf-host/bin:${PATH} tensorflow/contrib/makefile/compile_zynq_protobuf.sh
 
 # Build nsync for host & zynq
-tensorflow/contrib/makefile/compile_nsync.sh
-CC_PREFIX=arm-linux-gnueabihf- tensorflow/contrib/makefile/compile_nsync.sh -t zynq 
+$ tensorflow/contrib/makefile/compile_nsync.sh
+$ CC_PREFIX=arm-linux-gnueabihf- tensorflow/contrib/makefile/compile_nsync.sh -t zynq 
 
 # Build TensorFlow lib
-CC_PREFIX=arm-linux-gnueabihf- \
-TARGET_NSYNC_LIB=tensorflow/contrib/makefile/downloads/nsync/builds/default.zynq.c++11/nsync.a \
-HOST_NSYNC_LIB=tensorflow/contrib/makefile/downloads/nsync/builds/default.linux.c++11/nsync.a \
-make -j`nproc` -f tensorflow/contrib/makefile/Makefile OPTFLAGS="-O3" HOST_CXXFLAGS="--std=c++11"
+$ CC_PREFIX=arm-linux-gnueabihf- \
+> TARGET_NSYNC_LIB=tensorflow/contrib/makefile/downloads/nsync/builds/default.zynq.c++11/nsync.a \
+> HOST_NSYNC_LIB=tensorflow/contrib/makefile/downloads/nsync/builds/default.linux.c++11/nsync.a \
+> make -j`nproc` -f tensorflow/contrib/makefile/Makefile OPTFLAGS="-O3" \
+> HOST_CXXFLAGS="--std=c++11" \
+> LIBFLAGS="-L`pwd`/tensorflow/contrib/makefile/gen/protobuf_zynq/lib" \
+> AR=arm-linux-gnueabihf-ar 
 
 # Copy output product
+$ cp tensorflow/contrib/makefile/gen/bin/benchmark <Your destination>
+$ cp tensorflow/contrib/makefile/gen/lib/libtensorflow-core.a <Your destination>
 ```
