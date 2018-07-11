@@ -37,4 +37,16 @@ $ cp tensorflow/contrib/makefile/gen/bin/benchmark <Your destination>
 $ cp tensorflow/contrib/makefile/gen/lib/libtensorflow-core.a <Your destination>
 ```
 
+
 ### How to run
+- Get [a example model](https://storage.googleapis.com/download.tensorflow.org/models/inception5h.zip)
+
+- Run:
+```bash
+$ ./benchmark \
+> --graph=tensorflow_inception_graph.pb \
+> --input_layer="input:0" \
+> --input_layer_shape="1,224,224,3" \
+> --input_layer_type="float" \
+> --output_layer="output:0"
+```
