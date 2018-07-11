@@ -15,6 +15,19 @@ cd tensorflow-1.9.0
 tensorflow/contrib/makefile/download_dependencies.sh
 tensorflow/contrib/makefile/compile_linux_protobuf.sh
 
-# 
+# Build protobuf for Zynq
+# Use protoc compiled above
+PATH=tensorflow/contrib/makefile/gen/protobuf-host/bin:${PATH} tensorflow/contrib/makefile/compile_zynq_protobuf.sh
 
+# Build nsync for host & zynq
+tensorflow/contrib/makefile/compile_nsync.sh
+CC_PREFIX=arm-linux-gnueabihf- tensorflow/contrib/makefile/compile_nsync.sh -t zynq 
+
+# Build TensorFlow lib
+CC_PREFIX=arm-linux-gnueabihf- \
+TARGET_NSYNC_LIB=tensorflow/contrib/makefile/downloads/nsync/builds/default.zynq.c++11/nsync.a \
+HOST_NSYNC_LIB=tensorflow/contrib/makefile/downloads/nsync/builds/default.linux.c++11/nsync.a \
+make -j`nproc` -f tensorflow/contrib/makefile/Makefile OPTFLAGS="-O3" HOST_CXXFLAGS="--std=c++11"
+
+# Copy output product
 ```
