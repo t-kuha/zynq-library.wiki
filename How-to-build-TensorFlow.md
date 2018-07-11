@@ -4,7 +4,7 @@
 - Petalinux 2018.2
 
 
-### 
+### Build
 ```bash
 # Get source & extract it
 $ wget https://github.com/tensorflow/tensorflow/archive/v1.9.0.tar.gz
@@ -36,3 +36,5 @@ $ CC_PREFIX=arm-linux-gnueabihf- \
 $ cp tensorflow/contrib/makefile/gen/bin/benchmark <Your destination>
 $ cp tensorflow/contrib/makefile/gen/lib/libtensorflow-core.a <Your destination>
 ```
+
+### How to run
