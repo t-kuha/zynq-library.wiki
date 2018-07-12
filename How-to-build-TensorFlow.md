@@ -31,10 +31,16 @@ $ CC_PREFIX=arm-linux-gnueabihf- \
 > HOST_CXXFLAGS="--std=c++11" \
 > LIBFLAGS="-L`pwd`/tensorflow/contrib/makefile/gen/protobuf_zynq/lib" \
 > AR=arm-linux-gnueabihf-ar 
+```
 
-# Copy output product
+### Copy output product
+```bash
+# Binary & library archive
 $ cp tensorflow/contrib/makefile/gen/bin/benchmark <Your destination>
 $ cp tensorflow/contrib/makefile/gen/lib/libtensorflow-core.a <Your destination>
+
+# Headers (maintain directory structure)
+$ find . -type f -name "*.h" | xargs -i% cp --parents % <Destination>
 ```
 
 
