@@ -36,11 +36,12 @@ $ CC_PREFIX=arm-linux-gnueabihf- \
 ### Copy output product
 ```bash
 # Binary & library archive
-$ cp tensorflow/contrib/makefile/gen/bin/benchmark <Your destination>
-$ cp tensorflow/contrib/makefile/gen/lib/libtensorflow-core.a <Your destination>
+$ cp tensorflow/contrib/makefile/gen/bin/benchmark <Destination>
+$ cp tensorflow/contrib/makefile/gen/lib/libtensorflow-core.a <Destination>
 
-# Headers (maintain directory structure)
+# Collect headers (maintain directory structure)
 $ find . -type f -name "*.h" | xargs -i% cp --parents % <Destination>
+$ 
 ```
 
 
