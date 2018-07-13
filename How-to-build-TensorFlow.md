@@ -37,12 +37,19 @@ $ LD_LIBRARY_PATH=`pwd`/tensorflow/contrib/makefile/gen/protobuf-host/lib \
 ### Copy output product
 ```bash
 # Binary & library archive
-$ cp tensorflow/contrib/makefile/gen/bin/benchmark <Destination>
-$ cp tensorflow/contrib/makefile/gen/lib/libtensorflow-core.a <Destination>
+$ cp -R tensorflow/contrib/makefile/gen/bin/benchmark <Destination>
+$ cp -R tensorflow/contrib/makefile/gen/lib/libtensorflow-core.a <Destination>
+$ cp -R tensorflow/contrib/makefile/downloads/nsync/builds/default.zynq.c++11/libnsync.a <Destination>
+$ cp -R gen/protobuf-zynq/lib/libprotobuf.so* <Destination>
 
 # Collect headers (maintain directory structure)
-$ find . -type f -name "*.h" | xargs -i% cp --parents % <Destination>
-$ 
+$ export TEMPDIR=`mktemp -d`
+$ find . -type f -name "*.h" | xargs -i% cp --parents % $TEMPDIR
+$ find tensorflow/contrib/makefile/downloads/eigen/unsupported/Eigen/ -maxdepth 1 -type f | xargs -i% cp % $TEMPDIR/tensorflow/contrib/makefile/downloads/eigen/unsupported/Eigen/
+$ find tensorflow/contrib/makefile/downloads/eigen/unsupported/Eigen/CXX11 -maxdepth 1 -type f | xargs -i% cp % $TEMPDIR/tensorflow/contrib/makefile/downloads/eigen/unsupported/Eigen/CXX11
+$ find third_party/eigen3/unsupported/Eigen/CXX11/ -maxdepth 1 -type f | xargs -i% cp --parents % $TEMPDIR
+$ find third_party/eigen3/Eigen/ -maxdepth 1 -type f | xargs -i% cp --parents % $TEMPDIR
+$ cp -R gen/protobuf-zynq/include/* <Destination>
 ```
 
 
