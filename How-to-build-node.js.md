@@ -9,7 +9,7 @@ $ CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ \
 > CC_host=gcc CXX_host=g++ \
 > ./configure --prefix=`pwd`/_install \
 > --cross-compiling --dest-os=linux --dest-cpu=arm --with-arm-fpu=neon \
-> --without-intl --without-snapshot
+> --without-snapshot
 
 $ make -j`nproc` install
 ```
