@@ -17,7 +17,8 @@ $ tensorflow/contrib/makefile/compile_linux_protobuf.sh
 
 # Build protobuf for Zynq
 # Use protoc compiled above
-$ PATH=`pwd`/tensorflow/contrib/makefile/gen/protobuf-host/bin:${PATH} tensorflow/contrib/makefile/compile_zynq_protobuf.sh
+$ PATH=`pwd`/tensorflow/contrib/makefile/gen/protobuf-host/bin:${PATH} \
+> tensorflow/contrib/makefile/compile_zynq_protobuf.sh
 
 # Build nsync for host & zynq
 $ tensorflow/contrib/makefile/compile_nsync.sh
