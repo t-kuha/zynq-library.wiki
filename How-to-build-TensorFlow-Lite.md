@@ -1,5 +1,5 @@
 
-# Edit Makefile
+### Edit Makefile
 - Remove "-lz"
 ```Makefile
 LIBS := \
@@ -20,7 +20,7 @@ $ AR=arm-linux-gnueabihf-ar \
 > make -f tensorflow/contrib/lite/Makefile -j`nproc`
 ```
 
-#### label_image
+### Build label_image
 ```bash
 $ mkdir -p `pwd`/tensorflow/contrib/lite/gen/obj/tensorflow/contrib/lite/examples/label_image
 
