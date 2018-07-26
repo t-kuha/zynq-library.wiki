@@ -5,15 +5,16 @@
 
 
 #### Build boost
-- 
+
 ```bash
-$ ./bootstrap.sh 
+$ ./bootstrap.sh
 
 # Replace the line in project-config.jam:
 #     using gcc ; 
 # with
 #     using gcc : arm : arm-linux-gnueabihf-g++ ;
 $ nano project-config.jam 
+
 $ ./bjam install toolset=gcc-arm \
 > --prefix=<lib output dir> \
 > -j`nproc` link=static cxxflags=-fPIC \
@@ -21,16 +22,27 @@ $ ./bjam install toolset=gcc-arm \
 > install
 ```
 
+***
 #### Build ARM ComputeLibrary
 
 ```bash
-
-$ scons -j`nproc` extra_cxx_flags="-fPIC" benchmark_tests=1 validation_tests=1 neon=1 opencl=0
+$ scons -j`nproc` \
+> extra_cxx_flags="-fPIC" \
+> benchmark_tests=1 validation_tests=1 \
+> neon=1 opencl=0
 ```
+
+
+#### Run AlexNet example
+- Reference: https://community.arm.com/processors/b/blog/posts/running-alexnet-on-raspberry-pi-with-compute-library
+
+```
+```
+
 
 #### Build ARM NN SDK
 
-- Edit cmake/GlobalConfig.cmake if necessary
+- Edit cmake/GlobalConfig.cmake like below if necessary
 
 ```text
 # find_package(Boost 1.59 REQUIRED COMPONENTS unit_test_framework system filesystem log program_options)
@@ -59,6 +71,7 @@ Running 398 test cases...
 
 *** No errors detected
 ```
+
 
 ***
 #### Reference
