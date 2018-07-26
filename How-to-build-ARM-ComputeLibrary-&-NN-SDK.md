@@ -21,28 +21,44 @@ $ ./bjam install toolset=gcc-arm \
 > install
 ```
 
-#### ARM ComputeLibrary
+#### Build ARM ComputeLibrary
 
 ```bash
 
 $ scons -j`nproc` extra_cxx_flags="-fPIC" benchmark_tests=1 validation_tests=1 neon=1 opencl=0
 ```
 
-#### ARM NN SDK
+#### Build ARM NN SDK
+
+- Edit cmake/GlobalConfig.cmake if necessary
+
+```text
+# find_package(Boost 1.59 REQUIRED COMPONENTS unit_test_framework system filesystem log program_options)
+find_package(Boost 1.59 REQUIRED COMPONENTS unit_test_framework system filesystem log thread program_options)
+```
+
+- Start build
 ```bash
 $ cmake .. -G"Unix Makefiles" \
 -DCMAKE_TOOLCHAIN_FILE=~/toolchain.make \
+-DCMAKE_INSTALL_PREFIX=`pwd`/_install \
 -DARMCOMPUTE_ROOT=~/arm/ComputeLibrary-18.05/ \
 -DARMCOMPUTE_BUILD_DIR=~/arm/ComputeLibrary-18.05/build \
 -DBOOST_ROOT=~/arm/_boost \
 -DCAFFE_GENERATED_SOURCES=~/work/caffe-1.0/.build_release/src \
 -DBUILD_CAFFE_PARSER=1 \
--DARMCOMPUTENEON=1 -DARMCOMPUTECL=0
+-DARMCOMPUTENEON=1 -DARMCOMPUTECL=0 \
+-DPROTOBUF_ROOT=~/git_repo/zynq-library/dl-framework/caffe-dependency/
 ```
 
 
-#### Integration to Caffe
+#### Run UnitTest
+```bash
+$ LD_LIBRARY_PATH=. ./UnitTests
+Running 398 test cases...
 
+*** No errors detected
+```
 
 ***
 #### Reference
