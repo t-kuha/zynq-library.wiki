@@ -30,7 +30,14 @@ $ scons -j`nproc` extra_cxx_flags="-fPIC" benchmark_tests=1 validation_tests=1 n
 
 #### ARM NN SDK
 ```bash
-
+$ cmake .. -G"Unix Makefiles" \
+-DCMAKE_TOOLCHAIN_FILE=~/toolchain.make \
+-DARMCOMPUTE_ROOT=~/arm/ComputeLibrary-18.05/ \
+-DARMCOMPUTE_BUILD_DIR=~/arm/ComputeLibrary-18.05/build \
+-DBOOST_ROOT=~/arm/_boost \
+-DCAFFE_GENERATED_SOURCES=~/work/caffe-1.0/.build_release/src \
+-DBUILD_CAFFE_PARSER=1 \
+-DARMCOMPUTENEON=1 -DARMCOMPUTECL=0
 ```
 
 
