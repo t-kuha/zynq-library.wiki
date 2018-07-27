@@ -80,11 +80,9 @@ Running [2] 'NEON/SYSTEM_TESTS/AlexNet@DataType=F32:Batches=4'
 
 ...
 
-Running [3868] 'NEON/Transpose/RunSmall@Shape=128x64:DataType=U16'
-  Wall clock/Wall clock time:    AVG=44.0000 us
 Running [3869] 'NEON/Transpose/RunSmall@Shape=128x64:DataType=U32'
-  Wall clock/Wall clock time:    AVG=79.0000 us
-Executed 1511 test(s) (1426 passed, 0 expected failures, 0 failed, 0 crashed, 0 disabled) in 153 second(s)
+  Wall clock/Wall clock time:    AVG=81.0000 us
+Executed 1511 test(s) (1480 passed, 0 expected failures, 0 failed, 0 crashed, 0 disabled) in 209 second(s)
 ```
 
 - Run validation test
@@ -97,14 +95,15 @@ Iterations = 1
 Threads = 1
 Dataset mode = PRECOMMIT
 Running [0] 'UNIT/FixedPoint/FixedPointQS8Inputs@FunctionNames=ADD:FractionalBits=1'
-INFO: Could not load npy file: fixed_point/add_Q8.1.in.npy (io error: failed to open a file.)
+  Wall clock/Wall clock time:    AVG=3318.0000 us
 
 ...
 
 Running [46325] 'NEON/WarpPerspective/RunSmall@Shape=9x9x3x5:DataType=U8:InterpolationPolicy=BILINEAR:BorderMode=REPLICATE'
-  Wall clock/Wall clock time:    AVG=1178.0000 us
-Executed 30450 test(s) (30256 passed, 0 expected failures, 0 failed, 0 crashed, 0 disabled) in 1545 second(s)
+  Wall clock/Wall clock time:    AVG=1174.0000 us
+Executed 30450 test(s) (30386 passed, 0 expected failures, 0 failed, 0 crashed, 0 disabled) in 2157 second(s)
 ```
+
 
 ***
 ### ARM NN SDK
