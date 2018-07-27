@@ -8,7 +8,8 @@ LIBS := \
 -lm
 ```
 
-- Start build
+
+### build
 ```bash
 # Download necessary files
 $ tensorflow/contrib/lite/download_dependencies.sh
@@ -19,6 +20,7 @@ $ AR=arm-linux-gnueabihf-ar \
 > OS=LINUX \
 > make -f tensorflow/contrib/lite/Makefile -j`nproc`
 ```
+
 
 ### Build label_image
 ```bash
@@ -64,4 +66,27 @@ $ arm-linux-gnueabihf-gcc --std=c++11 -O3 -DNDEBUG
 > `pwd`/tensorflow/contrib/lite/gen/obj/tensorflow/contrib/lite/examples/label_image/label_image.o \
 > `pwd`/tensorflow/contrib/lite/gen/obj/tensorflow/contrib/lite/examples/label_image/bitmap_helpers.o \
 > `pwd`/tensorflow/contrib/lite/gen/lib/libtensorflow-lite.a -lstdc++ -lpthread -lm -ldl
+```
+
+***
+### Run example
+
+- label_image
+
+- Download model file from [here](https://storage.googleapis.com/download.tensorflow.org/models/tflite/mobilenet_v1_224_android_quant_2017_11_08.zip)
+
+- Test image is in: tensorflow/tensorflow/contrib/lite/examples/label_image/testdata/grace_hopper.bmp
+
+```bash
+$ tensorflow/contrib/lite/gen/bin/label_image
+Loaded model ./mobilenet_quant_v1_224.tflite
+resolved reporter
+invoked
+average time: 2665.28 ms
+0.666667: 458 bow tie
+0.290196: 653 military uniform
+0.0117647: 835 suit
+0.00784314: 611 jersey
+0.00392157: 922 book jacket
+
 ```
