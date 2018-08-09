@@ -9,7 +9,7 @@ LIBS := \
 ```
 
 
-### build
+### Build
 ```bash
 # Download necessary files
 $ tensorflow/contrib/lite/download_dependencies.sh
