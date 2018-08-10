@@ -1,6 +1,7 @@
 
-### Edit Makefile
-- Remove "-lz"
+### Edit 
+
+- _Makefile_: Remove "-lz"
 ```Makefile
 LIBS := \
 -lstdc++ \
@@ -8,7 +9,15 @@ LIBS := \
 -lm
 ```
 
+- _download_dependencies.sh_: Specify the exact version of flatbuffers
 
+```shell
+FLATBUFFERS_URL="https://github.com/google/flatbuffers/archive/v1.8.0.zip"
+```
+- Reference: https://github.com/tensorflow/tensorflow/issues/20900
+
+
+***
 ### Build
 ```bash
 # Download necessary files
