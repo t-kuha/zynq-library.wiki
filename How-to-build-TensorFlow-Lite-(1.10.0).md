@@ -62,6 +62,29 @@ $ arm-linux-gnueabihf-g++ -O3 -DNDEBUG --std=c++11 \
 -c tensorflow/contrib/lite/examples/label_image/bitmap_helpers.cc \
 -o tensorflow/contrib/lite/gen/obj/tensorflow/contrib/lite/examples/label_image/bitmap_helpers.o
 
+$ arm-linux-gnueabihf-g++ -O3 -DNDEBUG --std=c++11 -lstdc++ -lpthread -lm  -ldl \
+tensorflow/contrib/lite/gen/obj/tensorflow/contrib/lite/examples/label_image/label_image.o \
+tensorflow/contrib/lite/gen/obj/tensorflow/contrib/lite/examples/label_image/bitmap_helpers.o \
+-o tensorflow/contrib/lite/gen/bin/label_image \
+tensorflow/contrib/lite/gen/lib/libtensorflow-lite.a 
+```
+
+***
+### Make tests
+
+- Build googletest first:
+
+```bash
+$ cd tensorflow/contrib/lite/downloads/googletest/
+$ mkdir _zynq & cd _zynq
+
+$ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=~/toolchain.make -DCMAKE_INSTALL_PREFIX=`pwd`/../../../googletest
+$ make -j`nproc` install
+```
+
+- Build tests
+
+```bash
 $ arm-linux-gnueabihf-g++ -O3 -DNDEBUG --std=c++11 \
 -I. \
 -Itensorflow/contrib/lite/../../../ \
@@ -72,9 +95,16 @@ $ arm-linux-gnueabihf-g++ -O3 -DNDEBUG --std=c++11 \
 -Itensorflow/contrib/lite/downloads/farmhash/src \
 -Itensorflow/contrib/lite/downloads/flatbuffers/include \
 -Itensorflow/contrib/lite/gen/obj/ \
+-Itensorflow/contrib/lite/googletest/include \
 -lstdc++ -lpthread -lm  -ldl \
-tensorflow/contrib/lite/gen/obj/tensorflow/contrib/lite/examples/label_image/label_image.o \
+-c tensorflow/contrib/lite/examples/label_image/label_image_test.cc \
+-o tensorflow/contrib/lite/gen/obj/tensorflow/contrib/lite/examples/label_image/label_image_test.o
+
+$ arm-linux-gnueabihf-g++ -O3 -DNDEBUG --std=c++11 \
+-lstdc++ -lpthread -lm  -ldl \
+tensorflow/contrib/lite/gen/obj/tensorflow/contrib/lite/examples/label_image/label_image_test.o \
 tensorflow/contrib/lite/gen/obj/tensorflow/contrib/lite/examples/label_image/bitmap_helpers.o \
--o tensorflow/contrib/lite/gen/bin/lable_image \
-tensorflow/contrib/lite/gen/lib/libtensorflow-lite.a 
+-o tensorflow/contrib/lite/gen/bin/label_image_test \
+tensorflow/contrib/lite/gen/lib/libtensorflow-lite.a \
+tensorflow/contrib/lite/googletest/lib/libgtest.a
 ```
