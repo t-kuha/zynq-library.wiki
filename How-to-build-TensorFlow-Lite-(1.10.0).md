@@ -26,3 +26,55 @@ $ tensorflow/contrib/lite/download_dependencies.sh
 $ TARGET_TOOLCHAIN_PREFIX=arm-linux-gnueabihf- make -j`nproc` -f tensorflow/contrib/lite/Makefile TARGET_ARCH=armv7
 ```
 - Output is in _tensorflow/contrib/lite/gen_
+
+
+***
+### Build _label_image_
+
+```bash
+$ mkdir -p tensorflow/contrib/lite/gen/obj/tensorflow/contrib/lite/examples/label_image
+
+$ arm-linux-gnueabihf-g++ -O3 -DNDEBUG --std=c++11 \
+-I. \
+-Itensorflow/contrib/lite/../../../ \
+-Itensorflow/contrib/lite/downloads/ \
+-Itensorflow/contrib/lite/downloads/eigen \
+-Itensorflow/contrib/lite/downloads/gemmlowp \
+-Itensorflow/contrib/lite/downloads/neon_2_sse \
+-Itensorflow/contrib/lite/downloads/farmhash/src \
+-Itensorflow/contrib/lite/downloads/flatbuffers/include \
+-Itensorflow/contrib/lite/gen/obj/ \
+-lstdc++ -lpthread -lm  -ldl \
+-c tensorflow/contrib/lite/examples/label_image/label_image.cc \
+-o tensorflow/contrib/lite/gen/obj/tensorflow/contrib/lite/examples/label_image/label_image.o
+
+$ arm-linux-gnueabihf-g++ -O3 -DNDEBUG --std=c++11 \
+-I. \
+-Itensorflow/contrib/lite/../../../ \
+-Itensorflow/contrib/lite/downloads/ \
+-Itensorflow/contrib/lite/downloads/eigen \
+-Itensorflow/contrib/lite/downloads/gemmlowp \
+-Itensorflow/contrib/lite/downloads/neon_2_sse \
+-Itensorflow/contrib/lite/downloads/farmhash/src \
+-Itensorflow/contrib/lite/downloads/flatbuffers/include \
+-Itensorflow/contrib/lite/gen/obj/ \
+-lstdc++ -lpthread -lm  -ldl \
+-c tensorflow/contrib/lite/examples/label_image/bitmap_helpers.cc \
+-o tensorflow/contrib/lite/gen/obj/tensorflow/contrib/lite/examples/label_image/bitmap_helpers.o
+
+$ arm-linux-gnueabihf-g++ -O3 -DNDEBUG --std=c++11 \
+-I. \
+-Itensorflow/contrib/lite/../../../ \
+-Itensorflow/contrib/lite/downloads/ \
+-Itensorflow/contrib/lite/downloads/eigen \
+-Itensorflow/contrib/lite/downloads/gemmlowp \
+-Itensorflow/contrib/lite/downloads/neon_2_sse \
+-Itensorflow/contrib/lite/downloads/farmhash/src \
+-Itensorflow/contrib/lite/downloads/flatbuffers/include \
+-Itensorflow/contrib/lite/gen/obj/ \
+-lstdc++ -lpthread -lm  -ldl \
+tensorflow/contrib/lite/gen/obj/tensorflow/contrib/lite/examples/label_image/label_image.o \
+tensorflow/contrib/lite/gen/obj/tensorflow/contrib/lite/examples/label_image/bitmap_helpers.o \
+-o tensorflow/contrib/lite/gen/bin/lable_image \
+tensorflow/contrib/lite/gen/lib/libtensorflow-lite.a 
+```
