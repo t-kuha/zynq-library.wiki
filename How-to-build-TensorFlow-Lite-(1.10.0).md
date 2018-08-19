@@ -82,7 +82,7 @@ $ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=~/toolchain.make -DCMAKE_IN
 $ make -j`nproc` install
 ```
 
-- Build tests
+- Example: label_image_test
 
 ```bash
 $ arm-linux-gnueabihf-g++ -O3 -DNDEBUG --std=c++11 \
