@@ -1,20 +1,35 @@
-### Edit Makefile
+### Edit files
 
-- Remove "-lz" from Makefile
+- In _Makefile_, remove 
+  - "-lz"
+  - "INCLUDES += -I/usr/local/include"
+  - "LDOPTS += -L/usr/local/lib"
 
-```Makefile
-LIBS += \
--lstdc++ \
--lpthread \
--lm 
-```
 
-- Remove 
-```Makefile
-INCLUDES += -I/usr/local/include
-LDOPTS += -L/usr/local/lib
-```
+- Edit _benchmark_params.h_ to make _GetValueType()_ protected as shown below:
 
+  - Before:
+  ```c++
+  ...
+   private:
+    static void AssertHasSameType(ParamType a, ParamType b);
+    template <typename T>
+    static ParamType GetValueType();
+  
+    const ParamType type_;
+  };
+  ```
+
+  - After
+  ```c++
+  class BenchmarkParam {
+   protected:
+    enum class ParamType { TYPE_INT32, TYPE_FLOAT, TYPE_BOOL, TYPE_STRING };
+  
+    template <typename T>
+    static ParamType GetValueType();
+  ...
+  ```
 
 ### Start build
 
