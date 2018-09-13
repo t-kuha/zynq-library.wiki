@@ -8,7 +8,7 @@
 #### Get source code
 
 ```bash
-# Get source code
+# Clone PyTorch repo
 $ git clone --recursive https://github.com/pytorch/pytorch.git
 $ cd pytorch
 $ git checkout v0.4.1
