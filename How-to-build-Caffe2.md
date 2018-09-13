@@ -1,20 +1,31 @@
+#### Environment
+- Host: Ubuntu 16.04 (x64)
+- CMake: 3.12.2
+- Caffe2: Pytorch 0.4.1
 
+
+***
 #### Get source code
 
 ```bash
 # Get source code
 $ git clone --recursive https://github.com/pytorch/pytorch.git
 $ cd pytorch
-$ git checkout v0.4.0
+$ git checkout v0.4.1
 $ git submodule update
 ```
+
 
 #### Build protoc for host
 ```bash
 $ scripts/build_host_protoc.sh
+
+# Copy js_embed
+$ cp ./build_host_protoc/build/js_embed ./build_host_protoc/bin/
 ```
 
-### Build caffe2
+***
+#### Build caffe2
 ```bash
 # Create output directory
 # This directory does not have to be in root of PyTorch source
@@ -38,7 +49,8 @@ $ cmake <Root of PyTorch source> \
 -DUSE_GLOG=OFF \
 -DUSE_LEVELDB=OFF \
 -DUSE_LMDB=OFF \
--DUSE_MPI=OFF 
+-DUSE_MPI=OFF \
+-DBUILD_PYTHON=OFF
 
 # Set path to js_embed for host
 $ PATH=${PATH}:<Root of PyTorch source>/build_host_protoc/bin make -j`nproc`
