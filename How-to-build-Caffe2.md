@@ -22,6 +22,7 @@ $ mkdir _caffe2
 $ cd _caffe2
 
 # -DCAFFE2_CUSTOM_PROTOC_EXECUTABLE is the crucial part
+# Specify it by the absolute path.
 # You may want to enable ARM compute library (i.e. -DUSE_ACL=ON)
 $ cmake <Root of PyTorch source> \
 -G"Unix Makefiles" \
