@@ -1,9 +1,9 @@
-#### Tools
+### Tools
 
 - SDK / Petalinux: 2018.3
 
 
-#### Build
+### Build
 
 - Edit _Makefile_ in _tensorflow/contrib/lite/tools/make_
   - INCLUDES: remove "-I$(OBJDIR)"
