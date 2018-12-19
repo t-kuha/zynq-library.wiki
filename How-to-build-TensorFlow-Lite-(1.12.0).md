@@ -16,7 +16,9 @@
 ```bash
 $ tensorflow/contrib/lite/tools/make/download_dependencies.sh 
 
-$ make -j`nproc` -f tensorflow/contrib/lite/tools/make/Makefile TARGET_ARCH=armv7 TARGET_TOOLCHAIN_PREFIX=arm-linux-gnueabihf- 
+$ make -j`nproc` \
+> -f tensorflow/contrib/lite/tools/make/Makefile \
+> TARGET_ARCH=armv7 TARGET_TOOLCHAIN_PREFIX=arm-linux-gnueabihf- 
 ```
 
 - Output products are in _tensorflow/contrib/lite/tools/make/gen_
