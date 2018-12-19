@@ -1,4 +1,9 @@
-### 
+### Environment
+
+- FreeImage 3.17.0 or 3.18.0
+
+
+### Build
 
 ```bash
 # Setup Petalinux
