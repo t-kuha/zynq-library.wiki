@@ -88,8 +88,8 @@ CPU only of course...
   -DCMAKE_BUILD_TYPE=Release \
   -DBUILD_SHARED_LIBS=ON
 
-# Build & install
-$ make -j`nproc` install
+  # Build & install
+  $ make -j`nproc` install
   ```
 
 - LMDB
