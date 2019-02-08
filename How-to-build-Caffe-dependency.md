@@ -79,12 +79,17 @@ CPU only of course...
   ```
 
 - glog
-  - We have to go the "./configure" way, since build by CMake does not provide shared library
 
   ```bash
-  $ ./configure --prefix=<output dir> --host=arm-linux-gnueabihf
-  $ make -j`nproc`
-  $ make install
+  # Configuration
+  $ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
+  -DCMAKE_INSTALL_PREFIX=<Destination> \
+  -DBUILD_TESTING=OFF \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DBUILD_SHARED_LIBS=ON
+
+# Build & install
+$ make -j`nproc` install
   ```
 
 - LMDB
