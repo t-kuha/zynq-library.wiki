@@ -2,7 +2,7 @@ CPU only of course...
 
 ### Get sources
 
-- Boost:           http://dl.bintray.com/boostorg/release/1.67.0/source/boost_1_67_0.tar.gz
+- Boost:           http://dl.bintray.com/boostorg/release/1.68.0/source/boost_1_68_0.tar.gz
 - BLAS (OpenBLAS): https://github.com/xianyi/OpenBLAS/archive/v0.3.0.tar.gz
 - glog:            https://github.com/google/glog/archive/v0.3.5.tar.gz
 - gflags:          https://github.com/gflags/gflags/archive/v2.2.1.tar.gz
@@ -13,9 +13,8 @@ CPU only of course...
 - OpenCV:          https://github.com/opencv/opencv/archive/3.4.1.tar.gz
 - Protobuf:        https://github.com/google/protobuf/archive/v3.5.1.tar.gz
 
+***
 
-
-* * *
 ### Prerequisite
 - cmake:    https://cmake.org/
 
@@ -30,6 +29,7 @@ CPU only of course...
   ```
  
 ***
+
 ### Build dependencies
 
 - Boost
@@ -53,6 +53,9 @@ CPU only of course...
   ```
 
 - OpenBLAS
+
+  - Using CMake causes compilation error
+
   ```bash
   $ make CC=arm-linux-gnueabihf-gcc HOSTCC=gcc CROSS=1 TARGET=ARMV7
   $ make -j`nproc` \
@@ -132,7 +135,6 @@ CPU only of course...
   $ make install
   ```
 
-
 - leveldb
   ```bash
   $ CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ make -j`nproc`
@@ -162,7 +164,6 @@ CPU only of course...
   $ make install
   ```
 
-
 - hdf5
   - Copy _H5Tinit.c_ & _H5lib_settings.c_ into _src_ directory 
 
@@ -184,14 +185,11 @@ CPU only of course...
 - OpenCV
   - See [this](https://github.com/t-kuha/zynq-library/wiki/How-to-build-OpenCV) Wiki page...
 
-
-* * *
+***
 ### Build Caffe
 - Edit Makefile.config 
 
-
 - Edit Makefile
-
 
 - Build
   ```console
@@ -200,7 +198,8 @@ CPU only of course...
   $ make distribute
   ```
 
-* * *
+***
+
 ### Test
 - Run MNIST Example (http://caffe.berkeleyvision.org/gathered/examples/mnist.html)
 
