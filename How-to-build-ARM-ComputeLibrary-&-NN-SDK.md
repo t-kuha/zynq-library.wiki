@@ -33,9 +33,8 @@ $ ./bjam install toolset=gcc-arm \
 $ scons -j`nproc` \
 > extra_cxx_flags="-fPIC" \
 > benchmark_tests=1 validation_tests=1 \
-> neon=1 opencl=0
+> neon=1 opencl=0 arch=armv7a debug=0
 ```
-
 
 - Run AlexNet example
 - Reference: https://community.arm.com/processors/b/blog/posts/running-alexnet-on-raspberry-pi-with-compute-library
