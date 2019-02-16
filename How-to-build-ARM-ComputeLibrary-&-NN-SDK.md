@@ -3,27 +3,6 @@
   - https://github.com/ARM-software/ComputeLibrary
   - https://arm-software.github.io/ComputeLibrary/v18.05/
 
-
-### Prerequisite
-
-- Build boost
-
-```bash
-$ ./bootstrap.sh
-
-# Replace the line in project-config.jam:
-#     using gcc ; 
-# with
-#     using gcc : arm : arm-linux-gnueabihf-g++ ;
-$ nano project-config.jam 
-
-$ ./bjam install toolset=gcc-arm \
-> --prefix=<lib output dir> \
-> -j`nproc` link=static cxxflags=-fPIC \
-> --with-filesystem --with-test --with-log --with-program_options \
-> install
-```
-
 ***
 ### ARM ComputeLibrary
 
@@ -103,11 +82,28 @@ Running [46325] 'NEON/WarpPerspective/RunSmall@Shape=9x9x3x5:DataType=U8:Interpo
 Executed 30450 test(s) (30386 passed, 0 expected failures, 0 failed, 0 crashed, 0 disabled) in 2157 second(s)
 ```
 
-
 ***
 ### ARM NN SDK
 
-- Build 
+- Build boost first
+
+```bash
+$ ./bootstrap.sh
+
+# Replace the line in project-config.jam:
+#     using gcc ; 
+# with
+#     using gcc : arm : arm-linux-gnueabihf-g++ ;
+$ nano project-config.jam 
+
+$ ./bjam install toolset=gcc-arm \
+> --prefix=<lib output dir> \
+> -j`nproc` link=static cxxflags=-fPIC \
+> --with-filesystem --with-test --with-log --with-program_options \
+> install
+```
+
+- Build NN SDK
   - Edit cmake/GlobalConfig.cmake like below if necessary
 
 ```text
@@ -129,7 +125,7 @@ $ cmake .. -G"Unix Makefiles" \
 -DPROTOBUF_ROOT=~/git_repo/zynq-library/dl-framework/caffe-dependency/
 ```
 
-- Run UnitTest
+- Run UnitTests
 ```bash
 $ LD_LIBRARY_PATH=. ./UnitTests
 Running 398 test cases...
@@ -137,7 +133,7 @@ Running 398 test cases...
 *** No errors detected
 ```
 
-
 ***
-#### Reference
+
+### Reference
 - [Configuring the Arm NN SDK build environment for Caffe](https://developer.arm.com/technologies/machine-learning-on-arm/developer-material/how-to-guides/configuring-the-arm-nn-sdk-build-environment-for-caffe)
