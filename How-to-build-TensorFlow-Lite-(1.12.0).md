@@ -7,8 +7,8 @@
 
 - Edit _Makefile_ in _tensorflow/contrib/lite/tools/make_
   - INCLUDES: remove "-I$(OBJDIR)"
-  - LIBS: remove "-lz"
   - INCLUDES: remove "-I/usr/local/include"
+  - LIBS: remove "-lz"
   - LDOPTS: remove "-L/usr/local/lib"
 
 
