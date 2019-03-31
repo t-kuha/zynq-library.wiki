@@ -2,16 +2,16 @@ CPU only of course...
 
 ### Get sources
 
-- Boost:           http://dl.bintray.com/boostorg/release/1.68.0/source/boost_1_68_0.tar.gz
-- BLAS (OpenBLAS): https://github.com/xianyi/OpenBLAS/archive/v0.3.0.tar.gz
-- glog:            https://github.com/google/glog/archive/v0.3.5.tar.gz
-- gflags:          https://github.com/gflags/gflags/archive/v2.2.1.tar.gz
-- lmdb:            https://github.com/LMDB/lmdb/archive/LMDB_0.9.21.tar.gz
-- snappy:          https://github.com/google/snappy/archive/1.1.7.tar.gz
-- leveldb:         https://github.com/google/leveldb/archive/v1.20.tar.gz
-- hdf5:            https://support.hdfgroup.org/ftp/HDF5/current18/src/hdf5-1.8.20.tar.gz
-- OpenCV:          https://github.com/opencv/opencv/archive/3.4.1.tar.gz
-- Protobuf:        https://github.com/google/protobuf/archive/v3.5.1.tar.gz
+- Boost:           [http://dl.bintray.com/boostorg/release/1.68.0/source/boost_1_68_0.tar.gz](http://dl.bintray.com/boostorg/release/1.68.0/source/boost_1_68_0.tar.gz)
+- BLAS (OpenBLAS): [https://github.com/xianyi/OpenBLAS/archive/v0.3.0.tar.gz](https://github.com/xianyi/OpenBLAS/archive/v0.3.0.tar.gz)
+- glog:            [https://github.com/google/glog/archive/v0.3.5.tar.gz](https://github.com/google/glog/archive/v0.3.5.tar.gz)
+- gflags:          [https://github.com/gflags/gflags/archive/v2.2.1.tar.gz](https://github.com/gflags/gflags/archive/v2.2.1.tar.gz)
+- lmdb:            [https://github.com/LMDB/lmdb/archive/LMDB_0.9.21.tar.gz](https://github.com/LMDB/lmdb/archive/LMDB_0.9.21.tar.gz)
+- snappy:          [https://github.com/google/snappy/archive/1.1.7.tar.gz](https://github.com/google/snappy/archive/1.1.7.tar.gz)
+- leveldb:         [https://github.com/google/leveldb/archive/v1.20.tar.gz](https://github.com/google/leveldb/archive/v1.20.tar.gz)
+- hdf5:            [https://support.hdfgroup.org/ftp/HDF5/current18/src/hdf5-1.8.20.tar.gz](https://support.hdfgroup.org/ftp/HDF5/current18/src/hdf5-1.8.20.tar.gz)
+- OpenCV:          [https://github.com/opencv/opencv/archive/3.4.1.tar.gz](https://github.com/opencv/opencv/archive/3.4.1.tar.gz)
+- Protobuf:        [https://github.com/google/protobuf/archive/v3.5.1.tar.gz](https://github.com/google/protobuf/archive/v3.5.1.tar.gz)
 
 ***
 
@@ -19,12 +19,13 @@ CPU only of course...
 - cmake:    https://cmake.org/
 
 - Create directory for output product
-  ```console
+
+  ```shell-session
   $ mkdir <lib output dir>           # ex. caffe_libs
   $ mkdir <protobuf output for host> # ex. protoc_host
   ```
 - Source petalinux tools
-  ```console
+  ```shell-session
   $ source <petalinux root>/settings.sh
   ```
  
@@ -35,7 +36,7 @@ CPU only of course...
 - Boost
   - Reference: https://stackoverflow.com/questions/29029867/cross-compile-boost-1-57-0-on-ubuntu-for-arm
 
-  ```bash
+  ```shell-session
   $ ./bootstrap.sh 
   
   # Replace the line in project-config.jam:
@@ -56,7 +57,7 @@ CPU only of course...
 
   - Using CMake causes compilation error
 
-  ```bash
+  ```shell-session
   $ make CC=arm-linux-gnueabihf-gcc HOSTCC=gcc CROSS=1 TARGET=ARMV7
   $ make -j`nproc` \
   > PREFIX=<lib output dir> \
@@ -68,7 +69,8 @@ CPU only of course...
   ```
 
 - gflags
-  ```bash
+
+  ```shell-session
   $ mkdir _zynq
   $ cd _zynq
   $ cmake .. \
@@ -83,7 +85,7 @@ CPU only of course...
 
 - glog
 
-  ```bash
+  ```shell-session
   # Configuration
   $ cmake .. -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.make \
   -DCMAKE_INSTALL_PREFIX=<Destination> \
@@ -116,13 +118,13 @@ CPU only of course...
 
   - Build
 
-  ```bash
+  ```shell-session
   $ make -j`nproc` install
   ```
 
 - snappy
 
-  ```bash
+  ```shell-session
   $ mkdir _zynq
   $ cd _zynq
   $ cmake ..\
@@ -136,7 +138,8 @@ CPU only of course...
   ```
 
 - leveldb
-  ```bash
+
+  ```shell-session
   $ CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ make -j`nproc`
   $ cp -R ./include/leveldb <lib output dir>/include/
   $ cp -R ./out-shared/libleveldb* <lib output dir>/lib
@@ -146,7 +149,7 @@ CPU only of course...
 - protobuf
   - First, build protoc for host...
 
-  ```bash
+  ```shell-session
   $ mkdir _protoc_host
   $ ./autogen
   $ ./configure --prefix=<protobuf output for host>
@@ -155,7 +158,7 @@ CPU only of course...
   
   - Then, build for target (Zynq/ARMv7-A)...
 
-  ```bash
+  ```shell-session
   $ ./configure \
   > --prefix=<lib output dir> \
   > --host=arm-linux-gnueabihf \
@@ -169,7 +172,7 @@ CPU only of course...
 
   - Configure & Build
 
-  ```console
+  ```shell-session
   $ ./configure \
   > --prefix=<lib output dir> \
   > --host=arm-linux-gnueabihf \
@@ -186,13 +189,15 @@ CPU only of course...
   - See [this](https://github.com/t-kuha/zynq-library/wiki/How-to-build-OpenCV) Wiki page...
 
 ***
+
 ### Build Caffe
 - Edit Makefile.config 
 
 - Edit Makefile
 
 - Build
-  ```console
+
+  ```shell-session
   $ PATH=<protobuf output for host>/bin:${PATH} make -j`nproc`
   $ make -j`nproc`
   $ make distribute
@@ -203,7 +208,7 @@ CPU only of course...
 ### Test
 - Run MNIST Example (http://caffe.berkeleyvision.org/gathered/examples/mnist.html)
 
-```
+```shell-session
 # ./data/mnist/get_mnist.sh
 Downloading...
 Connecting to yann.lecun.com (216.165.22.6:80)
