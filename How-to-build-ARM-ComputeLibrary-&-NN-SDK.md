@@ -4,11 +4,12 @@
   - https://arm-software.github.io/ComputeLibrary/v18.05/
 
 ***
+
 ### ARM ComputeLibrary
 
 - Build
 
-```bash
+```shell-session
 $ scons -j`nproc` \
 > extra_cxx_flags="-fPIC" \
 > benchmark_tests=1 validation_tests=1 \
@@ -18,7 +19,7 @@ $ scons -j`nproc` \
 - Run AlexNet example
 - Reference: https://community.arm.com/processors/b/blog/posts/running-alexnet-on-raspberry-pi-with-compute-library
 
-```bash
+```shell-session
 $ ./graph_alexnet 0 ./alexnet/ ./alexnet/go_kart.ppm ./alexnet/labels.txt neon
 
 ./graph_alexnet
@@ -43,7 +44,7 @@ Test passed
 
 - Run benchmark test
 
-```bash
+```shell-session
 $ ./arm_compute_benchmark ./data
 Version = arm_compute_version=v18.05 Build options: {'arch': 'armv7a', 'opencl': '0', 'neon': '1', 'examples': '1', 'asserts': '0', 'debug': '0', 'os': 'linux', 'Werror': '1'} Git hash=unknown
 Seed = 1243123845
@@ -65,7 +66,7 @@ Executed 1511 test(s) (1480 passed, 0 expected failures, 0 failed, 0 crashed, 0 
 
 - Run validation test
 
-```bash
+```shell-session
 ./arm_compute_validation ./data
 Version = arm_compute_version=v18.05 Build options: {'arch': 'armv7a', 'opencl': '0', 'neon': '1', 'examples': '1', 'asserts': '0', 'debug': '0', 'os': 'linux', 'Werror': '1'} Git hash=unknown
 Seed = 3980534247
@@ -87,7 +88,7 @@ Executed 30450 test(s) (30386 passed, 0 expected failures, 0 failed, 0 crashed, 
 
 - Build boost first
 
-```bash
+```shell-session
 $ ./bootstrap.sh
 
 # Replace the line in project-config.jam:
@@ -112,7 +113,8 @@ find_package(Boost 1.59 REQUIRED COMPONENTS unit_test_framework system filesyste
 ```
 
 - Start build
-```bash
+
+```shell-session
 $ cmake .. -G"Unix Makefiles" \
 -DCMAKE_TOOLCHAIN_FILE=~/toolchain.make \
 -DCMAKE_INSTALL_PREFIX=`pwd`/_install \
@@ -126,7 +128,8 @@ $ cmake .. -G"Unix Makefiles" \
 ```
 
 - Run UnitTests
-```bash
+
+```shell-session
 $ LD_LIBRARY_PATH=. ./UnitTests
 Running 398 test cases...
 
