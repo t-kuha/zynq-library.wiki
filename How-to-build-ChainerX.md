@@ -1,11 +1,20 @@
-- Chainer: v6.0.0b1
-- Compiler: Linaro GCC 7.3-2018.04-rc3
+- Get source from: [https://github.com/chainer/chainer/archive/v6.0.0.tar.gz](https://github.com/chainer/chainer/archive/v6.0.0.tar.gz)
+
+```bash
+$ tar xf v6.0.0.tar.gz
+$ cd chainer-6.0.0/chainerx_cc
+
+$ mkdir _build
+$ cd _build
+```
+
+- Build:
 
 ```bash
 $ cmake .. -G"Unix Makefiles" \
--DCMAKE_TOOLCHAIN_FILE=<path to toolchain.make> \
--DCMAKE_INSTALL_PREFIX=<destination>
+-DCMAKE_TOOLCHAIN_FILE=toolchain.make \
+-DCMAKE_INSTALL_PREFIX=_install -DCMAKE_BUILD_TYPE=Release \
+-DCMAKE_CXX_FLAGS_RELEASE="-O3"
 
-# Build & install
-$ make -j`nproc` install
+$ make -j$(nproc) install
 ```
