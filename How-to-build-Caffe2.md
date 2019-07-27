@@ -1,11 +1,12 @@
 #### Environment
+
 - Host: Ubuntu 16.04 (x64)
 - CMake: 3.12.2
 - Caffe2: Pytorch 0.4.1
 - PetaLinux: 2018.2
 
-
 ***
+
 #### Get source code
 
 ```bash
@@ -16,8 +17,8 @@ $ git checkout v0.4.1
 $ git submodule update
 ```
 
-
 #### Build protoc for host
+
 ```bash
 $ scripts/build_host_protoc.sh
 
@@ -56,13 +57,6 @@ $ cmake <Root of PyTorch source> \
 -DUSE_LMDB=OFF \
 -DUSE_MPI=OFF \
 -DBUILD_PYTHON=OFF
-```
-
-- Configuration: (probably) maximum
-
-```bash
-
-
 ```
 
 - Build
